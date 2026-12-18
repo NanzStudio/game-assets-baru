@@ -1,0 +1,43 @@
+Kamu adalah Senior 3D Game Developer & Android Build Engineer. Bangun proyek game **Tactical Desert Sniper 3D** yang ringan, berorientasi **Landscape**, dan langsung dikemas dalam struktur proyek lengkap (siap di-download sebagai **file ZIP** dan di-build menjadi **APK debug** otomatis melalui GitHub Actions).
+
+Saya melampirkan file model 3D sniper (`.glb`/`.gltf`) saya. Integrasikan file tersebut langsung ke dalam folder aset proyek (misal `assets/models/sniper.glb`) dan pasang dengan tepat di tangan karakter menggunakan GLTFLoader.
+
+PERBAIKAN & SPESIFIKASI WAJIB (KERJAKAN 100% LENGKAP, TANPA MEMOTONG KODE):
+
+1. STRUKTUR PROYEK & ZIP SIAP DEBUG APK (GITHUB ACTIONS):
+   - Kemas proyek menggunakan arsitektur hybrid/web-to-APK yang sangat ringan dan stabil (misal: Capacitor / Cordova + Vite + Three.js, atau struktur Gradle yang sesuai) sehingga bisa langsung dijalankan di browser dan otomatis di-compile menjadi file `.apk` debug.
+   - Wajib sertakan file `.github/workflows/build-apk.yml` yang siap pakai untuk menghasilkan artifact APK debug secara otomatis saat di-push ke GitHub.
+   - Pastikan seluruh kode, aset, dan konfigurasi terstruktur rapi agar siap diekspor/dikemas menjadi ZIP.
+
+2. TERRAIN GURUN GERSANG YANG TERANG (HAPUS RUMPUT):
+   - **HAPUS TOTAL sistem rumput** (agar performa ringan dan FPS stabil di HP).
+   - Bangun terrain prosedural gurun gersang yang sangat luas (1000x1000m) dengan kontur bukit pasir (sand dunes), tebing batu gurun, dataran tinggi (posisi sniper), dan beberapa bunker/struktur beton atau bangunan gurun sederhana di kejauhan.
+   - **PENCAHAYAAN WAJIB TERANG (SIANG HARI):** Perbaiki masalah hasil sebelumnya yang gelap! Gunakan langit siang hari yang cerah (sky dome gradasi biru cerah ke putih kekuningan di cakrawala), `HemisphereLight` terang (langit biru + pantulan pasir hangat), `DirectionalLight` matahari yang kuat dan hangat, serta *tone mapping* (ACESFilmicToneMapping) dan `exposure` yang seimbang sehingga pasir gurun, batu, dan tebing terlihat terang, jelas, dan hidup—tidak boleh gelap atau suram!
+   - Tambahkan kabut panas jarak jauh (*atmospheric fog*) tipis berwarna krem/biru pucat sesuai warna cakrawala gurun.
+
+3. SISTEM ANGIN & FISIKA PELURU ALA BATTLEFIELD:
+   - Pertahankan sistem angin global (`windDirection` & `windSpeed` dalam m/s) untuk memengaruhi arah peluru.
+   - **Visual Proyektil Ala Battlefield:** Peluru BUKAN hitscan! Saat ditembakkan, peluru harus terlihat **melesat sangat kencang** membelah udara dengan jejak *tracer* cahaya kuning-oranye terang yang panjang dan tajam (streak/trail) sehingga jelas terlihat melalui scope.
+   - Hitung fisika realistis:
+     * Kecepatan awal (`muzzleVelocity` ~850 m/s).
+     * **Bullet Drop** (gravitasi).
+     * **Wind Drift** (pergeseran angin).
+     * **Zeroing** (100m, 200m, 400m, 600m).
+     * Saat menghantam pasir/batu/target, munculkan efek kepulan debu gurun yang besar dan jelas.
+
+4. MODEL KARAKTER, POSTUR & PANTULAN SCOPE (SUN GLINT):
+   - Gunakan model sniper `.glb` yang saya lampirkan. Atur skala, posisi, dan rotasi agar laras mengarah lurus ke depan dan pas di tangan karakter.
+   - Sediakan 3 postur + lompat dengan transisi kamera yang halus: **Berdiri (Stand)**, **Jongkok (Crouch)**, **Tiarap (Prone)**, dan **Lompat (Jump)**. Postur lebih rendah = goyangan scope lebih stabil.
+   - **Scope Glint:** Saat lensa scope menghadap/berpotongan dengan arah datang sinar matahari, munculkan pantulan kilatan cahaya tajam (*lens flare/glint*) dan tampilkan peringatan halus **"EXPOSED"** di HUD.
+
+5. TARGET PENGUJIAN DI GURUN:
+   - Tempatkan beberapa target uji (siluet tentara/papan target taktis dan satu target sniper musuh dengan *glint*) di berbagai jarak strategis: 150m, 300m, 450m, 600m, dan 800m di sekitar bukit pasir dan bunker.
+   - Tampilkan notifikasi hit yang jelas (jarak tembakan dalam meter, indikator headshot/bodyshot, dan jumlah *drop/drift*).
+
+6. UI/HUD STANDAR GAME FPS MOBILE (RAPI, PROPORSIONAL & BUKAN WEBSITE):
+   Susun tata letak default yang ergonomis untuk jempol di layar HP Landscape:
+   - **Kiri Bawah:** Virtual Joystick transparan tipis untuk bergerak.
+   - **Kanan Bawah:** Tombol **Tembak** (ukuran utama, nyaman di jempol), di sekitarnya terdapat tombol **Scope/ADS**, **Tahan Napas (Hold Breath)**, **Reload**, serta tombol postur (**Jongkok, Tiarap, Lompat**) yang rapi.
+   - **Tengah Atas / Samping Scope:** Informasi taktis minimalis (Arah & kecepatan angin, Zeroing saat ini, dan jarak target/Rangefinder otomatis saat mode Scope aktif).
+   - **Overlay Scope Mil-Dot:** Lensa bulat jernih, vignette hitam, reticle Mil-Dot presisi tipis, dan tombol zoom (4x / 8x / 12x).
+   - Semua tombol menggunakan ikon vektor SVG yang tajam, transparan tipis, tanpa banner teks besar ala website.
